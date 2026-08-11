@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Dr.Panda - Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body class="other-page">
+
+
+    <!-- =================================================
+         NAVBAR
+    ================================================== -->
+
+    <div class="navbar">
+
+        <!-- LOGO -->
+        <div class="logo">
+            🌿 Dr.Panda
+        </div>
+
+
+        <!-- NAVIGATION -->
+        <div class="nav-links">
+
+            <a href="home.html">
+                Dashboard
+            </a>
+
+            <a href="test.html">
+                Add Test
+            </a>
+
+            <a href="history.html">
+                History
+            </a>
+
+            <a href="profile.html">
+                Profile
+            </a>
+
+
+        </div>
+
+
+        <!-- LOGOUT -->
+        <button
+            type="button"
+            onclick="logout()"
+        >
+            Logout
+        </button>
+
+    </div>
+
+
+
+    <!-- =================================================
+         DASHBOARD
+    ================================================== -->
+
+    <main class="dashboard">
+
+
+        <!-- ================= WELCOME ================= -->
+
+        <div class="welcome">
+
+            <h1 id="userDisplay">
+                Hello 👋
+            </h1>
+
+            <p>
+                Your health, your control.
+            </p>
+
+        </div>
+
+
+
+        <!-- ================= STATS ================= -->
+
+        <div class="stats">
+
+
+            <!-- LAST VALUE -->
+
+            <div class="stat-card">
+
+                <p>
+                    Last Value
+                </p>
+
+                <h2 id="lastVal">
+                    0
+                </h2>
+
+                <small>
+                    mg/dL
+                </small>
+
+            </div>
+
+
+
+            <!-- AVERAGE -->
+
+            <div class="stat-card">
+
+                <p>
+                    Average
+                </p>
+
+                <h2 id="avgVal">
+                    0
+                </h2>
+
+                <small>
+                    mg/dL
+                </small>
+
+            </div>
+
+
+
+            <!-- TOTAL TESTS -->
+
+            <div class="stat-card">
+
+                <p>
+                    Total Tests
+                </p>
+
+                <h2 id="countVal">
+                    0
+                </h2>
+
+                <small>
+                    Tests
+                </small>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- ================= GRAPH ================= -->
+
+        <div class="graph-card">
+
+            <h2>
+                📈 Sugar Level Overview
+            </h2>
+
+
+            <div class="chart-container">
+
+                <canvas id="myChart"></canvas>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================= ADD TEST ================= -->
+
+        <div class="actions">
+
+            <button
+                type="button"
+                onclick="goToTest()"
+            >
+                ➕ Add New Test
+            </button>
+
+        </div>
+
+
+    </main>
+
+
+
+    <!-- =================================================
+         CHART.JS
+    ================================================== -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/chart.js"
+    ></script>
+
+
+    <!-- =================================================
+         DR.PANDA JAVASCRIPT
+    ================================================== -->
+
+    <script src="script.js"></script>
+
+
+</body>
+
+</html>

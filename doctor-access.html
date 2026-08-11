@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Dr.Panda - Patient Access</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body class="other-page">
+
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            🌿 Dr.Panda
+        </div>
+
+        <div class="nav-links">
+
+            <a href="doctor-dashboard.html">
+                Doctor Dashboard
+            </a>
+
+            <a href="doctor-access.html">
+                Patient Access
+            </a>
+
+        </div>
+
+        <button
+            type="button"
+            onclick="logout()"
+        >
+            Logout
+        </button>
+
+    </nav>
+
+
+
+    <!-- ================= PATIENT ACCESS ================= -->
+
+    <main class="doctor-access-page">
+
+        <div class="doctor-access-container">
+
+
+            <!-- HEADER -->
+
+            <div class="access-header">
+
+                <div class="access-icon">
+                    🔍
+                </div>
+
+                <h1>
+                    Patient Access
+                </h1>
+
+                <p>
+                    Securely access a patient's health records
+                    using their Patient ID.
+                </p>
+
+            </div>
+
+
+
+            <!-- SEARCH CARD -->
+
+            <div class="patient-search-card">
+
+                <form
+                    id="doctorAccessForm"
+                    class="doctor-access-form"
+                >
+
+                    <label for="patientSearchId">
+                        Patient ID
+                    </label>
+
+                    <div class="patient-search-row">
+
+                        <input
+                            type="text"
+                            id="patientSearchId"
+                            placeholder="Example: DP-483721"
+                            autocomplete="off"
+                            required
+                        >
+
+                        <button
+                            type="submit"
+                        >
+                            🔎 Find Patient
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- MESSAGE -->
+
+            <p
+                id="doctorAccessMessage"
+                class="doctor-access-message"
+            ></p>
+
+
+
+            <!-- ================= PATIENT RESULT ================= -->
+
+            <section
+                id="patientResult"
+                class="patient-result hidden"
+            >
+
+
+                <!-- PATIENT HEADER -->
+
+                <div class="patient-result-header">
+
+                    <div class="patient-result-avatar">
+                        👤
+                    </div>
+
+                    <div>
+
+                        <span class="patient-label">
+                            PATIENT RECORD
+                        </span>
+
+                        <h2 id="doctorPatientName">
+                            Patient
+                        </h2>
+
+                        <p id="doctorPatientId">
+                            DP-------
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- DETAILS -->
+
+                <div class="doctor-patient-details">
+
+
+                    <div class="doctor-detail">
+
+                        <span>
+                            Age
+                        </span>
+
+                        <strong id="doctorPatientAge">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <div class="doctor-detail">
+
+                        <span>
+                            Gender
+                        </span>
+
+                        <strong id="doctorPatientGender">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <div class="doctor-detail">
+
+                        <span>
+                            Phone
+                        </span>
+
+                        <strong id="doctorPatientPhone">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <div class="doctor-detail">
+
+                        <span>
+                            Email
+                        </span>
+
+                        <strong id="doctorPatientEmail">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- ================= HISTORY ================= -->
+
+                <div class="doctor-history">
+
+                    <div class="doctor-history-title">
+
+                        <div>
+
+                            <span class="history-label">
+                                HEALTH RECORDS
+                            </span>
+
+                            <h3>
+                                📊 Sugar Test History
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <div id="doctorHistoryList">
+
+                        <!-- JavaScript inserts records -->
+
+                    </div>
+
+
+                    <div
+                        id="doctorNoHistory"
+                        class="doctor-no-history"
+                    >
+
+                        <div class="empty-history-icon">
+                            📋
+                        </div>
+
+                        <strong>
+                            No sugar records found
+                        </strong>
+
+                        <p>
+                            This patient has no recorded
+                            sugar tests yet.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

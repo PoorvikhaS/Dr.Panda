@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Dr.Panda - Doctor Portal</title>
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="other-page">
+
+
+  <div class="doctor-login-page">
+
+    <div class="doctor-login-card">
+
+      <div class="doctor-icon">
+        🩺
+      </div>
+
+      <h1>
+        Doctor Portal
+      </h1>
+
+      <p>
+        Enter the patient's temporary access code
+        to view their health records.
+      </p>
+
+
+      <input
+        type="text"
+        id="doctorCode"
+        placeholder="Enter access code"
+        maxlength="10"
+      >
+
+
+      <button
+        class="doctor-view-btn"
+        onclick="doctorAccess()"
+      >
+        View Patient
+      </button>
+
+
+      <p
+        id="doctorError"
+        class="doctor-error"
+      ></p>
+
+    </div>
+
+  </div>
+
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>

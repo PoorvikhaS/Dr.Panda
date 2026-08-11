@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Dr.Panda - Profile</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body class="other-page">
+
+
+    <!-- =================================================
+         NAVBAR
+    ================================================== -->
+
+    <div class="navbar">
+
+        <!-- LOGO -->
+
+        <div class="logo">
+            🌿 Dr.Panda
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <div class="nav-links">
+
+            <a href="home.html">
+                Dashboard
+            </a>
+
+            <a href="test.html">
+                Add Test
+            </a>
+
+            <a href="history.html">
+                History
+            </a>
+
+            <a href="profile.html">
+                Profile
+            </a>
+
+            <a href="doctor-access.html">
+                Doctor Access
+            </a>
+
+        </div>
+
+
+        <!-- LOGOUT -->
+
+        <button
+            type="button"
+            onclick="logout()"
+        >
+            Logout
+        </button>
+
+    </div>
+
+
+
+    <!-- =================================================
+         PROFILE PAGE
+    ================================================== -->
+
+    <main class="profile-page">
+
+        <div class="profile-container">
+
+
+            <!-- ================= PROFILE HEADER ================= -->
+
+            <div class="profile-header">
+
+                <div class="profile-avatar">
+                    👤
+                </div>
+
+
+                <div>
+
+                    <h1 id="profileDisplayName">
+                        My Profile
+                    </h1>
+
+                    <p>
+                        Your personal health information
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ================= PATIENT ID ================= -->
+
+            <div class="patient-id-card">
+
+                <div>
+
+                    <span class="patient-id-label">
+                        Patient ID
+                    </span>
+
+                    <strong id="patientId">
+                        ------
+                    </strong>
+
+                </div>
+
+
+                <span class="id-icon">
+                    🆔
+                </span>
+
+            </div>
+
+
+
+            <!-- ================= PATIENT DETAILS ================= -->
+
+            <div class="profile-details">
+
+
+                <!-- NAME -->
+
+                <div class="detail-box">
+
+                    <span>
+                        Full Name
+                    </span>
+
+                    <strong id="profileName">
+                        --
+                    </strong>
+
+                </div>
+
+
+
+                <!-- AGE -->
+
+                <div class="detail-box">
+
+                    <span>
+                        Age
+                    </span>
+
+                    <strong id="profileAge">
+                        --
+                    </strong>
+
+                </div>
+
+
+
+                <!-- GENDER -->
+
+                <div class="detail-box">
+
+                    <span>
+                        Gender
+                    </span>
+
+                    <strong id="profileGender">
+                        --
+                    </strong>
+
+                </div>
+
+
+
+                <!-- PHONE -->
+
+                <div class="detail-box">
+
+                    <span>
+                        Phone Number
+                    </span>
+
+                    <strong id="profilePhone">
+                        --
+                    </strong>
+
+                </div>
+
+
+
+                <!-- EMAIL -->
+
+                <div class="detail-box full">
+
+                    <span>
+                        Email Address
+                    </span>
+
+                    <strong id="profileEmail">
+                        Not provided
+                    </strong>
+
+                </div>
+
+
+
+                <!-- ADDRESS -->
+
+                <div class="detail-box full">
+
+                    <span>
+                        Address
+                    </span>
+
+                    <strong id="profileAddress">
+                        Not provided
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ================= PROFILE ACTIONS ================= -->
+
+            <div class="profile-actions">
+
+                <button
+                    type="button"
+                    class="profile-save"
+                    onclick="goToSignup()"
+                >
+                    ✏️ Edit Profile
+                </button>
+
+            </div>
+
+
+
+            <!-- ================= MESSAGE ================= -->
+
+            <p
+                id="profileMessage"
+                class="profile-message"
+            ></p>
+
+
+        </div>
+
+    </main>
+
+
+
+    <!-- =================================================
+         JAVASCRIPT
+    ================================================== -->
+
+    <script src="script.js"></script>
+
+
+</body>
+
+</html>

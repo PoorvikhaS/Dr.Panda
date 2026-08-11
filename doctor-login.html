@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dr.Panda - Doctor Login</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="login-page">
+
+<main class="auth-wrapper">
+
+    <div class="auth-card">
+
+        <!-- LOGO -->
+        <div class="auth-logo doctor-logo">
+            👨‍⚕️
+        </div>
+
+        <h1>Dr.Panda</h1>
+
+        <p class="auth-subtitle">
+            Doctor Portal
+        </p>
+
+        <!-- ================= LOGIN ================= -->
+
+        <section id="doctorLoginSection">
+
+            <h2>Doctor Login</h2>
+
+            <p class="section-description">
+                Login using your registered Doctor ID.
+            </p>
+
+            <form id="doctorLoginForm">
+
+                <div class="auth-field">
+                    <label for="doctorLoginId">
+                        Doctor ID
+                    </label>
+
+                    <input
+                        type="text"
+                        id="doctorLoginId"
+                        placeholder="Enter Doctor ID"
+                        required
+                    >
+                </div>
+
+                <div class="auth-field">
+                    <label for="doctorLoginPassword">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="doctorLoginPassword"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+                <button
+                    type="submit"
+                    class="auth-button doctor-button"
+                >
+                    🔐 Doctor Login
+                </button>
+
+            </form>
+
+            <p
+                id="doctorLoginMessage"
+                class="auth-message"
+            ></p>
+
+            <div class="auth-divider">
+                <span>New Doctor?</span>
+            </div>
+
+            <button
+                type="button"
+                class="secondary-button"
+                onclick="showDoctorSignup()"
+            >
+                🩺 Register as Doctor
+            </button>
+
+            <button
+                type="button"
+                class="back-login-button"
+                onclick="goToPatientLogin()"
+            >
+                ← Back to Patient Login
+            </button>
+
+        </section>
+
+
+        <!-- ================= DOCTOR SIGNUP ================= -->
+
+        <section
+            id="doctorSignupSection"
+            class="hidden"
+        >
+
+            <h2>Doctor Registration</h2>
+
+            <p class="section-description">
+                Create your Dr.Panda doctor account.
+            </p>
+
+            <form id="doctorSignupForm">
+
+                <div class="auth-field">
+
+                    <label for="doctorName">
+                        Full Name *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="doctorName"
+                        placeholder="Dr. John Smith"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="auth-field">
+
+                    <label for="doctorPhone">
+                        Phone Number *
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="doctorPhone"
+                        placeholder="Enter phone number"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="auth-field">
+
+                    <label for="doctorEmail">
+                        Email Address *
+                    </label>
+
+                    <input
+                        type="email"
+                        id="doctorEmail"
+                        placeholder="doctor@example.com"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="auth-field">
+
+                    <label for="doctorSpecialization">
+                        Specialization *
+                    </label>
+
+                    <select
+                        id="doctorSpecialization"
+                        required
+                    >
+
+                        <option value="">
+                            Select specialization
+                        </option>
+
+                        <option value="General Physician">
+                            General Physician
+                        </option>
+
+                        <option value="Cardiologist">
+                            Cardiologist
+                        </option>
+
+                        <option value="Diabetologist">
+                            Diabetologist
+                        </option>
+
+                        <option value="Dermatologist">
+                            Dermatologist
+                        </option>
+
+                        <option value="Pediatrician">
+                            Pediatrician
+                        </option>
+
+                        <option value="Neurologist">
+                            Neurologist
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="auth-field">
+
+                    <label for="medicalRegistrationNumber">
+                        Medical Registration Number *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="medicalRegistrationNumber"
+                        placeholder="Enter registration number"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="auth-field">
+
+                    <label for="doctorQualification">
+                        Qualification *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="doctorQualification"
+                        placeholder="MBBS / MD / etc."
+                        required
+                    >
+
+                </div>
+
+
+                <div class="auth-field">
+
+                    <label for="doctorPassword">
+                        Create Password *
+                    </label>
+
+                    <input
+                        type="password"
+                        id="doctorPassword"
+                        placeholder="Create password"
+                        minlength="6"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="auth-field">
+
+                    <label for="doctorConfirmPassword">
+                        Confirm Password *
+                    </label>
+
+                    <input
+                        type="password"
+                        id="doctorConfirmPassword"
+                        placeholder="Confirm password"
+                        minlength="6"
+                        required
+                    >
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="auth-button doctor-button"
+                >
+                    🩺 Continue to Verification
+                </button>
+
+            </form>
+
+            <p
+                id="doctorSignupMessage"
+                class="auth-message"
+            ></p>
+
+            <button
+                type="button"
+                class="back-login-button"
+                onclick="showDoctorLogin()"
+            >
+                ← Back to Doctor Login
+            </button>
+
+        </section>
+
+
+        <!-- ================= VERIFICATION ================= -->
+
+        <section
+            id="doctorVerificationSection"
+            class="hidden"
+        >
+
+            <div class="auth-logo doctor-logo">
+                ✓
+            </div>
+
+            <h2>Doctor Verification</h2>
+
+            <p class="section-description">
+                We need to verify your professional registration before
+                activating your doctor account.
+            </p>
+
+
+            <div class="verification-info">
+
+                <p>
+                    <strong>Name:</strong>
+                    <span id="verificationDoctorName">--</span>
+                </p>
+
+                <p>
+                    <strong>Registration No:</strong>
+                    <span id="verificationRegistrationNumber">--</span>
+                </p>
+
+                <p>
+                    <strong>Specialization:</strong>
+                    <span id="verificationSpecialization">--</span>
+                </p>
+
+            </div>
+
+
+            <div class="verification-box">
+
+                <h3>
+                    Professional Verification
+                </h3>
+
+                <p>
+                    Enter the verification code provided by
+                    the Dr.Panda administrator.
+                </p>
+
+                <div class="auth-field">
+
+                    <label for="doctorVerificationCode">
+                        Verification Code
+                    </label>
+
+                    <input
+                        type="text"
+                        id="doctorVerificationCode"
+                        placeholder="Enter verification code"
+                        maxlength="10"
+                    >
+
+                </div>
+
+                <button
+                    type="button"
+                    class="auth-button doctor-button"
+                    onclick="verifyDoctor()"
+                >
+                    ✓ Verify Doctor
+                </button>
+
+            </div>
+
+
+            <p
+                id="doctorVerificationMessage"
+                class="auth-message"
+            ></p>
+
+
+            <div class="demo-login">
+
+                <p>
+                    Demo verification
+                </p>
+
+                <span>
+                    Code: <strong>DOC2026</strong>
+                </span>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="back-login-button"
+                onclick="showDoctorSignup()"
+            >
+                ← Back to Registration
+            </button>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

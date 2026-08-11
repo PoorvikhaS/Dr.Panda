@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Dr.Panda - Add Test</title>
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="other-page">
+
+  <!-- ================= NAVBAR ================= -->
+
+  <div class="nav-links">
+
+  <a href="home.html">Dashboard</a>
+
+  <a href="test.html">Add Test</a>
+
+  <a href="history.html">History</a>
+
+  <a href="profile.html">Profile</a>
+
+  
+
+</div>
+
+
+  <!-- ================= FORM ================= -->
+
+  <div class="form-container">
+
+    <h2>
+      🩸 Add Sugar Record
+    </h2>
+
+    <p class="form-subtitle">
+      Enter your test details below
+    </p>
+
+
+    <!-- SUGAR VALUE -->
+
+    <label for="value">
+      Sugar Value (mg/dL)
+    </label>
+
+    <input
+      type="number"
+      id="value"
+      placeholder="Enter sugar value"
+      min="1"
+      step="1"
+    >
+
+
+    <!-- FOOD -->
+
+    <label for="food">
+      Food Taken
+    </label>
+
+    <input
+      type="text"
+      id="food"
+      placeholder="Enter food taken"
+    >
+
+
+    <!-- BEFORE / AFTER FOOD -->
+
+    <label for="type">
+      Test Type
+    </label>
+
+    <select id="type">
+
+      <option value="">
+        Select Test Type
+      </option>
+
+      <option value="Before Food">
+        Before Food
+      </option>
+
+      <option value="After Food">
+        After Food
+      </option>
+
+    </select>
+
+
+    <!-- DATE -->
+
+    <label for="date">
+      Date
+    </label>
+
+    <input
+      type="date"
+      id="date"
+    >
+
+
+    <!-- TIME -->
+
+    <label for="time">
+      Time
+    </label>
+
+    <div class="time-row">
+
+      <input
+        type="time"
+        id="time"
+      >
+
+      <select id="ampm">
+
+        <option value="">
+          AM / PM
+        </option>
+
+        <option value="AM">
+          AM
+        </option>
+
+        <option value="PM">
+          PM
+        </option>
+
+      </select>
+
+    </div>
+
+
+    <!-- SAVE -->
+
+    <button
+      class="save-btn"
+      onclick="saveAll()"
+    >
+      💾 Save Test
+    </button>
+
+
+    <!-- BACK -->
+
+    <button
+      class="back-btn"
+      onclick="goHome()"
+    >
+      ← Back to Dashboard
+    </button>
+
+  </div>
+
+
+  <script src="script.js"></script>
+
+</body>
+</html>
+

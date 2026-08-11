@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Dr.Panda - Patient Registration</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body class="other-page">
+
+
+<!-- ================= NAVBAR ================= -->
+
+<div class="navbar">
+
+    <div class="logo">
+        🌿 Dr.Panda
+    </div>
+
+    <div class="nav-links">
+
+        <a href="index.html">
+            Login
+        </a>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= SIGN UP ================= -->
+
+<main class="signup-page">
+
+    <div class="signup-container">
+
+
+        <!-- HEADER -->
+
+        <div class="signup-header">
+
+            <div class="signup-icon">
+                🧑‍⚕️
+            </div>
+
+            <h1>
+                Patient Registration
+            </h1>
+
+            <p>
+                Create your Dr.Panda health profile
+            </p>
+
+        </div>
+
+
+
+        <!-- FORM -->
+
+        <form
+            id="signupForm"
+            class="signup-form"
+        >
+
+
+            <!-- FULL NAME -->
+
+            <div class="signup-field">
+
+                <label for="signupName">
+                    Full Name *
+                </label>
+
+                <input
+                    type="text"
+                    id="signupName"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- AGE -->
+
+            <div class="signup-field">
+
+                <label for="signupAge">
+                    Age *
+                </label>
+
+                <input
+                    type="number"
+                    id="signupAge"
+                    placeholder="Enter your age"
+                    min="1"
+                    max="120"
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- GENDER -->
+
+            <div class="signup-field">
+
+                <label for="signupGender">
+                    Gender *
+                </label>
+
+                <select
+                    id="signupGender"
+                    required
+                >
+
+                    <option value="">
+                        Select gender
+                    </option>
+
+                    <option value="Male">
+                        Male
+                    </option>
+
+                    <option value="Female">
+                        Female
+                    </option>
+
+                    <option value="Other">
+                        Other
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- PHONE -->
+
+            <div class="signup-field">
+
+                <label for="signupPhone">
+                    Phone Number *
+                </label>
+
+                <input
+                    type="tel"
+                    id="signupPhone"
+                    placeholder="Enter phone number"
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- EMAIL -->
+
+            <div class="signup-field full">
+
+                <label for="signupEmail">
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    id="signupEmail"
+                    placeholder="Enter email address"
+                >
+
+            </div>
+
+
+
+            <!-- PASSWORD -->
+
+            <div class="signup-field full">
+
+                <label for="signupPassword">
+                    Password *
+                </label>
+
+                <input
+                    type="password"
+                    id="signupPassword"
+                    placeholder="Create a password"
+                    minlength="6"
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- ADDRESS -->
+
+            <div class="signup-field full">
+
+                <label for="signupAddress">
+                    Address
+                </label>
+
+                <textarea
+                    id="signupAddress"
+                    placeholder="Enter your address"
+                    rows="3"
+                ></textarea>
+
+            </div>
+
+
+
+            <!-- BUTTON -->
+
+            <button
+                type="submit"
+                class="signup-button"
+            >
+                🐼 Create Patient Profile
+            </button>
+
+
+        </form>
+
+
+        <!-- MESSAGE -->
+
+        <p
+            id="signupMessage"
+            class="signup-message"
+        ></p>
+
+
+        <!-- LOGIN -->
+
+        <p class="signup-login">
+
+            Already have an account?
+
+            <a href="index.html">
+                Login
+            </a>
+
+        </p>
+
+
+    </div>
+
+</main>
+
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

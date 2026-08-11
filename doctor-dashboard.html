@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Dr.Panda - Doctor Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body class="other-page doctor-page">
+
+
+    <!-- ================= NAVBAR ================= -->
+
+    <div class="navbar doctor-navbar">
+
+
+        <div class="logo">
+            🌿 Dr.Panda
+        </div>
+
+
+        <div class="nav-links">
+
+            <a href="doctor-dashboard.html">
+                Doctor Dashboard
+            </a>
+
+            <a href="doctor-access.html">
+                Patient Access
+            </a>
+
+        </div>
+
+
+        <button
+            type="button"
+            onclick="logout()"
+        >
+            Logout
+        </button>
+
+
+    </div>
+
+
+
+    <!-- ================= DASHBOARD ================= -->
+
+    <main class="doctor-dashboard">
+
+
+        <!-- WELCOME -->
+
+        <div class="doctor-welcome">
+
+            <div>
+
+                <span class="doctor-badge">
+                    👨‍⚕️ DOCTOR PORTAL
+                </span>
+
+                <h1>
+                    Welcome, Doctor
+                </h1>
+
+                <p>
+                    Manage and review your patients' health records.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- QUICK ACCESS -->
+
+        <div class="doctor-cards">
+
+
+            <!-- PATIENT ACCESS -->
+
+            <div class="doctor-card">
+
+                <div class="doctor-card-icon">
+                    🔍
+                </div>
+
+                <h2>
+                    Patient Access
+                </h2>
+
+                <p>
+                    Search for a patient using their Patient ID
+                    and view their health records.
+                </p>
+
+                <button
+                    type="button"
+                    onclick="goToDoctorAccess()"
+                >
+                    Access Patient
+                </button>
+
+            </div>
+
+
+
+            <!-- INFORMATION -->
+
+            <div class="doctor-card">
+
+                <div class="doctor-card-icon">
+                    🩺
+                </div>
+
+                <h2>
+                    Patient Monitoring
+                </h2>
+
+                <p>
+                    Review sugar levels, food records,
+                    test timings and health history.
+                </p>
+
+                <button
+                    type="button"
+                    onclick="goToDoctorAccess()"
+                >
+                    View Records
+                </button>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- SECURITY MESSAGE -->
+
+        <div class="doctor-info-card">
+
+            <span>
+                🔐
+            </span>
+
+            <div>
+
+                <h3>
+                    Patient Privacy
+                </h3>
+
+                <p>
+                    Only access patient records when you have
+                    the patient's authorized Patient ID or
+                    access code.
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

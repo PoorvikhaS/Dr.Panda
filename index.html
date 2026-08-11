@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Dr.Panda - Login</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+</head>
+
+<body class="login-page">
+
+    <!-- =====================================================
+         LOGIN PAGE
+    ====================================================== -->
+
+    <main class="auth-wrapper">
+
+        <div class="auth-card">
+
+            <!-- ================= LOGO ================= -->
+
+            <div class="auth-logo">
+                🌿
+            </div>
+
+            <h1>
+                Dr.Panda
+            </h1>
+
+            <p class="auth-subtitle">
+                Your health, your control.
+            </p>
+
+
+            <!-- =================================================
+                 PATIENT LOGIN
+            ================================================== -->
+
+            <section id="patientLoginSection">
+
+                <h2>
+                    Patient Login
+                </h2>
+
+                <p class="section-description">
+                    Login to access your health dashboard.
+                </p>
+
+
+                <!-- LOGIN FORM -->
+
+                <form id="patientLoginForm">
+
+                    <!-- PHONE NUMBER -->
+
+                    <div class="auth-field">
+
+                        <label for="loginPhone">
+                            Phone Number
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="loginPhone"
+                            placeholder="Enter registered phone number"
+                            autocomplete="tel"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="auth-field">
+
+                        <label for="loginPassword">
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- LOGIN BUTTON -->
+
+                    <button
+                        type="submit"
+                        class="auth-button"
+                    >
+                        🔐 Login
+                    </button>
+
+                </form>
+
+
+                <!-- LOGIN MESSAGE -->
+
+                <p
+                    id="loginMessage"
+                    class="auth-message"
+                ></p>
+
+
+                <!-- DIVIDER -->
+
+                <div class="auth-divider">
+
+                    <span>
+                        New patient?
+                    </span>
+
+                </div>
+
+
+                <!-- CREATE ACCOUNT -->
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    onclick="showSignup()"
+                >
+                    🐼 Create Patient Account
+                </button>
+
+
+                <!-- DOCTOR LOGIN -->
+
+                <button
+                    type="button"
+                    class="doctor-link-button"
+                    onclick="goToDoctorLogin()"
+                >
+                    👨‍⚕️ Doctor Login
+                </button>
+
+            </section>
+
+
+            <!-- =================================================
+                 PATIENT SIGNUP
+            ================================================== -->
+
+            <section
+                id="patientSignupSection"
+                class="hidden"
+            >
+
+                <h2>
+                    Create Patient Account
+                </h2>
+
+                <p class="section-description">
+                    Register once to create your Dr.Panda health profile.
+                </p>
+
+
+                <!-- SIGNUP FORM -->
+
+                <form id="patientSignupForm">
+
+                    <!-- FULL NAME -->
+
+                    <div class="auth-field">
+
+                        <label for="signupName">
+                            Full Name *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="signupName"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- AGE -->
+
+                    <div class="auth-field">
+
+                        <label for="signupAge">
+                            Age *
+                        </label>
+
+                        <input
+                            type="number"
+                            id="signupAge"
+                            placeholder="Enter your age"
+                            min="1"
+                            max="120"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- GENDER -->
+
+                    <div class="auth-field">
+
+                        <label for="signupGender">
+                            Gender *
+                        </label>
+
+                        <select
+                            id="signupGender"
+                            required
+                        >
+
+                            <option value="">
+                                Select gender
+                            </option>
+
+                            <option value="Male">
+                                Male
+                            </option>
+
+                            <option value="Female">
+                                Female
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- PHONE -->
+
+                    <div class="auth-field">
+
+                        <label for="signupPhone">
+                            Phone Number *
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="signupPhone"
+                            placeholder="Enter phone number"
+                            autocomplete="tel"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="auth-field">
+
+                        <label for="signupEmail">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="signupEmail"
+                            placeholder="Enter email address"
+                            autocomplete="email"
+                        >
+
+                    </div>
+
+
+                    <!-- ADDRESS -->
+
+                    <div class="auth-field">
+
+                        <label for="signupAddress">
+                            Address
+                        </label>
+
+                        <textarea
+                            id="signupAddress"
+                            placeholder="Enter your address"
+                            rows="3"
+                        ></textarea>
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="auth-field">
+
+                        <label for="signupPassword">
+                            Password *
+                        </label>
+
+                        <input
+                            type="password"
+                            id="signupPassword"
+                            placeholder="Create a password"
+                            minlength="6"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- CREATE ACCOUNT BUTTON -->
+
+                    <button
+                        type="submit"
+                        class="auth-button"
+                    >
+                        🐼 Create Patient Account
+                    </button>
+
+                </form>
+
+
+                <!-- SIGNUP MESSAGE -->
+
+                <p
+                    id="signupMessage"
+                    class="auth-message"
+                ></p>
+
+
+                <!-- BACK TO LOGIN -->
+
+                <button
+                    type="button"
+                    class="back-login-button"
+                    onclick="showPatientLogin()"
+                >
+                    ← Back to Patient Login
+                </button>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
