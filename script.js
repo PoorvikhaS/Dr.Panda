@@ -9,7 +9,7 @@
    CONFIGURATION
 ========================================================= */
 
-const API_URL = "http://localhost:5000";
+const API_URL = "https://dr-panda.onrender.com";
 
 
 /* =========================================================
