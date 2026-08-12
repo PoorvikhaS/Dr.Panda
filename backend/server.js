@@ -6,7 +6,6 @@ const pool = require("./database");
 
 const app = express();
 
-
 // ==========================================
 // MIDDLEWARE
 // ==========================================
@@ -14,80 +13,57 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-
 // ==========================================
 // HOME
 // ==========================================
 
 app.get("/", (req, res) => {
-
     res.json({
         message: "Dr.Panda backend is running 🌿🐼"
     });
-
 });
-
 
 // ==========================================
 // DATABASE TEST
 // ==========================================
 
 app.get("/api/database-test", async (req, res) => {
-
     try {
-
         const result = await pool.query("SELECT NOW()");
 
         res.json({
-
             success: true,
-
             message:
                 "Dr.Panda PostgreSQL database is connected successfully 🐘🌿",
-
-            databaseTime:
-                result.rows[0].now
-
+            databaseTime: result.rows[0].now
         });
 
     } catch (error) {
-
-        console.error(error);
+        console.error("Database test error:", error);
 
         res.status(500).json({
-
             success: false,
-
-            message:
-                "PostgreSQL connection failed."
-
+            message: "PostgreSQL connection failed."
         });
-
     }
-
 });
-
 
 // ==========================================
 // GENERATE PATIENT ID
 // ==========================================
 
 function generatePatientId() {
-
     const randomNumber =
         Math.floor(100000 + Math.random() * 900000);
 
     return `DP${randomNumber}`;
-
 }
-
 
 // ==========================================
 // PATIENT SIGNUP
 // ==========================================
 
 app.post("/api/patients/signup", async (req, res) => {
-
     try {
 
         const {
@@ -100,7 +76,6 @@ app.post("/api/patients/signup", async (req, res) => {
             address
         } = req.body;
 
-
         // --------------------------------------
         // VALIDATION
         // --------------------------------------
@@ -112,18 +87,11 @@ app.post("/api/patients/signup", async (req, res) => {
             !phone ||
             !password
         ) {
-
             return res.status(400).json({
-
                 success: false,
-
-                message:
-                    "Please fill all required fields."
-
+                message: "Please fill all required fields."
             });
-
         }
-
 
         // --------------------------------------
         // CHECK PHONE
@@ -134,20 +102,13 @@ app.post("/api/patients/signup", async (req, res) => {
             [phone]
         );
 
-
         if (phoneCheck.rows.length > 0) {
-
             return res.status(409).json({
-
                 success: false,
-
                 message:
                     "This phone number is already registered."
-
             });
-
         }
-
 
         // --------------------------------------
         // CHECK EMAIL
@@ -160,22 +121,14 @@ app.post("/api/patients/signup", async (req, res) => {
                 [email]
             );
 
-
             if (emailCheck.rows.length > 0) {
-
                 return res.status(409).json({
-
                     success: false,
-
                     message:
                         "This email is already registered."
-
                 });
-
             }
-
         }
-
 
         // --------------------------------------
         // HASH PASSWORD
@@ -184,7 +137,6 @@ app.post("/api/patients/signup", async (req, res) => {
         const hashedPassword =
             await bcrypt.hash(password, 10);
 
-
         // --------------------------------------
         // GENERATE PERMANENT PATIENT ID
         // --------------------------------------
@@ -192,13 +144,11 @@ app.post("/api/patients/signup", async (req, res) => {
         const patientId =
             generatePatientId();
 
-
         // --------------------------------------
         // INSERT PATIENT
         // --------------------------------------
 
         const result = await pool.query(
-
             `INSERT INTO patients
             (
                 patient_id,
@@ -221,7 +171,6 @@ app.post("/api/patients/signup", async (req, res) => {
                 email,
                 address,
                 created_at`,
-
             [
                 patientId,
                 name,
@@ -232,29 +181,20 @@ app.post("/api/patients/signup", async (req, res) => {
                 hashedPassword,
                 address || null
             ]
-
         );
 
-
-        const patient =
-            result.rows[0];
-
+        const patient = result.rows[0];
 
         // --------------------------------------
         // SUCCESS
         // --------------------------------------
 
         res.status(201).json({
-
             success: true,
-
             message:
                 "Patient profile created successfully! 🌿",
-
             patient
-
         });
-
 
     } catch (error) {
 
@@ -263,47 +203,42 @@ app.post("/api/patients/signup", async (req, res) => {
             error
         );
 
-
         res.status(500).json({
-
             success: false,
-
             message:
                 "Unable to create patient profile."
-
         });
-
     }
-
 });
 
-
-// ==========================================
-// SERVER
-// ==========================================
-
-const PORT = 5000;
 // ==========================================
 // PATIENT LOGIN
 // ==========================================
 
 app.post("/api/patients/login", async (req, res) => {
-
     try {
 
-        const { phone, password } = req.body;
+        const {
+            phone,
+            password
+        } = req.body;
 
-        // Check required fields
+        // --------------------------------------
+        // CHECK REQUIRED FIELDS
+        // --------------------------------------
+
         if (!phone || !password) {
-
             return res.status(400).json({
                 success: false,
-                message: "Please enter phone number and password."
+                message:
+                    "Please enter phone number and password."
             });
-
         }
 
-        // Find patient
+        // --------------------------------------
+        // FIND PATIENT
+        // --------------------------------------
+
         const result = await pool.query(
             `SELECT *
              FROM patients
@@ -312,17 +247,18 @@ app.post("/api/patients/login", async (req, res) => {
         );
 
         if (result.rows.length === 0) {
-
             return res.status(401).json({
                 success: false,
                 message: "Patient not found."
             });
-
         }
 
         const patient = result.rows[0];
 
-        // Compare password
+        // --------------------------------------
+        // COMPARE PASSWORD
+        // --------------------------------------
+
         const passwordMatch =
             await bcrypt.compare(
                 password,
@@ -330,46 +266,55 @@ app.post("/api/patients/login", async (req, res) => {
             );
 
         if (!passwordMatch) {
-
             return res.status(401).json({
                 success: false,
                 message: "Incorrect password."
             });
-
         }
 
-        // Don't send password to browser
+        // --------------------------------------
+        // REMOVE PASSWORD
+        // --------------------------------------
+
         delete patient.password;
 
+        // --------------------------------------
+        // SUCCESS
+        // --------------------------------------
+
         res.json({
-
             success: true,
-
-            message: "Login successful! 🌿",
-
+            message:
+                "Login successful! 🌿",
             patient: patient
-
         });
 
     } catch (error) {
 
-        console.error("Login error:", error);
+        console.error(
+            "Login error:",
+            error
+        );
 
         res.status(500).json({
-
             success: false,
-
-            message: "Server error during login."
-
+            message:
+                "Server error during login."
         });
-
     }
-
 });
-app.listen(PORT, () => {
 
+// ==========================================
+// SERVER
+// ==========================================
+
+// Render provides process.env.PORT.
+// Locally, it will use port 5000.
+
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, "0.0.0.0", () => {
     console.log(
-        `Dr.Panda backend running on http://localhost:${PORT}`
+        `Dr.Panda backend running on port ${PORT}`
     );
-
 });
